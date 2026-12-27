@@ -1,4 +1,6 @@
-<!-- GER1E-DOC-SCHEMA: v1 -->
+<!-- GER1E-DOC-SCHEMA: v2 -->
+# Threat Hunting Lab
+
 <!-- MOBILE-AWARE: full-width assets; compact section labels -->
 <p align="center">
   <img src="assets/lab-signal.svg?v=20260904-3" alt="GER1E threat hunting lab — hypothesis to tuned evidence" width="100%">
@@ -29,7 +31,7 @@ A sanitized public implementation of how I structure threat hunting, CTI transla
 <strong>LANGUAGE</strong> — KQL<br/>
 <strong>PRIORITY</strong> — behavior + context + evidence</sub>
 
-<sub><strong>01 // OPERATING MODEL</strong></sub>
+## OPERATING MODEL
 
 [`Hunting methodology`](docs/HUNTING-METHODOLOGY.md) defines the complete lifecycle from intake and falsifiable hypothesis through telemetry readiness, evidence grading, false-positive analysis, tuning, detection promotion, gap recording, and retirement.
 
@@ -55,7 +57,7 @@ FINDING / DETECTION / GAP / KNOWLEDGE
   <img src="assets/investigation-console.svg?v=20260904-3" alt="Threat hunting investigation console showing telemetry surfaces, hypothesis contract, evidence grading and hunt path" width="100%">
 </p>
 
-<sub><strong>02 // REPOSITORY CONTRACT</strong></sub>
+## REPOSITORY CONTRACT
 
 Every public hunt should answer these before the first operator runs:
 
@@ -69,7 +71,7 @@ Every public hunt should answer these before the first operator runs:
 
 <sub>Each `.kql` file carries: `Title` · `Description` · `Suspicious Behavior` · `MITRE ATT&CK` · `Pyramid of Pain` · `Kill Chain` · `Relevant CTI`. CI rejects hunts that drop this context.</sub>
 
-<sub><strong>03 // CTI NORMALIZATION</strong></sub>
+## CTI NORMALIZATION
 
 [`cti-schema.json`](cti-schema.json) is the compact machine-readable normalization contract. It separates source/provenance, observable value/type, actor or campaign context, confidence, temporal fields, and ingestion metadata so enrichment does not erase where evidence came from.
 
@@ -78,7 +80,7 @@ Every public hunt should answer these before the first operator runs:
 
 Repeated reporting is not automatically independent corroboration. Provenance is preserved through enrichment and correlation.
 
-<sub><strong>04 // PUBLIC EXAMPLES</strong></sub>
+## PUBLIC EXAMPLES
 
 The query files below are intentionally small, sanitized examples rather than a portfolio ranking or representation of operational hunt volume.
 
@@ -88,7 +90,7 @@ The query files below are intentionally small, sanitized examples rather than a 
 
 The device-code example requires both tables in the same query environment. In Microsoft Defender Advanced Hunting, use a connected Microsoft Sentinel workspace with Microsoft Entra sign-in logs and ensure Defender for Endpoint process telemetry is available. [Microsoft Learn](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender)
 
-<sub><strong>05 // QUALITY GATES</strong></sub>
+## QUALITY GATES
 
 - Falsifiable hypothesis before query construction.
 - Telemetry availability, coverage, semantics, retention, latency, and fidelity checked before interpretation.
@@ -99,7 +101,7 @@ The device-code example requires both tables in the same query environment. In M
 - Negative results scoped to the telemetry actually available.
 - Public-safety review before contribution or release.
 
-<sub><strong>06 // CONTRIBUTION · SAFETY · LICENSE</strong></sub>
+## CONTRIBUTION · SAFETY · LICENSE
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests use a hunt-focused template that forces telemetry assumptions, analyst value, ATT&CK scope, false-positive analysis, provenance, and a public-safety check into the review path. Repository ownership is explicit in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
@@ -111,4 +113,6 @@ This repository is intentionally sanitized. Do not submit customer telemetry, re
   <img src="assets/doctrine-terminal.svg?v=20260904-3" alt="Threat hunting doctrine terminal — telemetry first, provenance preserved, inference explicit" width="100%">
 </p>
 
-<p align="center"><sub>GER1E // THREAT HUNTING LAB // MOBILE-SAFE DOCUMENTATION</sub></p>
+---
+
+[GER1E profile](https://github.com/ger1e) · [Project index](https://github.com/ger1e?tab=repositories)
